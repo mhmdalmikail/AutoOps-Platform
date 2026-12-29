@@ -1,0 +1,12 @@
+# Lean ArgoCD for a laptop: no HA, no Dex SSO, no notifications controller.
+dex:
+  enabled: false
+notifications:
+  enabled: false
+configs:
+  params:
+    # TLS is terminated by kubectl port-forward locally; keeps the UI simple.
+    server.insecure: true
+  cm:
+    # Poll Git every 60s instead of the default 180s for faster demo feedback.
+    timeout.reconciliation: 60s
